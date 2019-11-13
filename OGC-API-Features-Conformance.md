@@ -1,11 +1,16 @@
 # Core
+## Key
+:x: Not Implemented  
+:?: Partial Implementation  
+:ballot_box_with_check:  Implemented, but no test script  
+:heavy_check_mark:  Implemented and test script passes  
 
 ## API Landing Page (7.2)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 1A | GET operation on path / | :heavy_check_mark: | Json and html response. |
-| Req. 2A | Success gives status code 200| :heavy_check_mark: |  |
+| Req. 1A | GET operation on path / | :ballot_box_with_check: | Json and html response. |
+| Req. 2A | Success gives status code 200| :ballot_box_with_check: |  |
 | Req. 2B | Content has links to API definition, conformance and collections | :x: | Type and description fields are available, but links not yet implemented |
 
 ## API Definition (7.3)
