@@ -117,7 +117,7 @@
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 17A | Get operations shall be supported at the path /collections/{collectionid} | :ballot_box_with_check: | /collections/sites |
-| Req. 17B | The parameter collections id is each feature in the collections response path |  |  |
+| Req. 17B | The parameter collections id is each feature in the collections response path | :ballot_box_with_check: |  |
 | Req. 18A | A successful operation shall give a 200 code | :ballot_box_with_check: |  |
 | Req. 18B | The content of the response shall be consistent with the response from the /collections response | :x: |  |
 
@@ -125,8 +125,8 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 19A | Get operation on the path /collections/{collectionid}/items is supported | :x: | Functionality currently sits on /collections/sites |
-| Req. 19B | The parameter collections id is each feature in the collections response path |  |  |
+| Req. 19A | Get operation on the path /collections/{collectionid}/items is supported | :ballot_box_with_check: |  |
+| Req. 19B | The parameter collections id is each feature in the collections response path | :ballot_box_with_check: |  |
 | Req. 20A | Result limit query is supported | :x: |  |
 | Perm. 5A | The default limit values may be changed |  |  |
 | Req. 21A | The response shall not contain more features that the limit requested |  |  |
@@ -134,7 +134,7 @@
 | Perm. 6A | Less features may be returned. |  |  |
 | Req. 22A | Bounding box queries are supported | :ballot_box_with_check: | Out of the box django rest GIS (modified name)  |
 | Req. 23A | Only results intersecting the bbox shall be returned | :ballot_box_with_check: | Out of the box django rest GIS (modified name) |
-| Req. 23B | If features have multiple spatial geometries the server decides which to use |  |  |
+| Req. 23B | If features have multiple spatial geometries the server decides which to use |  | Single geometry |
 | Req. 23C | Features with no geometry shall be returned from a bounding box query |  |  |
 | Req. 23D | The bbox is provided in 4 or 6 numbers | :ballot_box_with_check:  | 4 numbers |
 | Req. 23E | The bbox shall use WGS84 | :ballot_box_with_check:  |  |
@@ -146,101 +146,102 @@
 | Req. 25D | Temporal geometries are either values or intervals |  |  |
 | Req. 25E | date-time syntax specification is met |  |  |
 | Req. 25F | Open time ranges are denoted by either space or .. |  |  |
-| Rec. 12A |  |  |  |
-| Req. 26A |  |  |  |
-| Req. 27A |  |  |  |
-| Rec. 13A |  |  |  |
-| Rec. 14A  |  |  |  |
-| Rec. 15A  |  |  |  |
-| Perm. 7A |  |  |  |
-| Req. 28A |  |  |  |
-| Req. 29A |  |  |  |
-| Req. 30A |  |  |  |
-| Req. 30B |  |  |  |
-| Req. 31A |  |  |  |
-| Req. 31B |  |  |  |
+| Rec. 12A | Filters on simple parameters should be provided | :x: |  |
+| Req. 26A | Combinations of filters shall provide a valid (200) response |  |  |
+| Req. 26B | Only selected features shall be returned |  |  |
+| Req. 27A | Response documents shall have links to themselves and all different media versions. |  |  |
+| Rec. 13A | Response should link to next page if more features available. |  |  |
+| Rec. 14A  | Following the link gives more features. |  |  |
+| Rec. 15A  | The number of features on each page should be consistent |  |  |
+| Perm. 7A | A previous page link can be provided |  |  |
+| Req. 28A | All links shall have rel and type keywords |  |  |
+| Req. 29A | If a timeStamp included it must be the timestamp of the response. |  |  |
+| Req. 30A | If property numberMatched is in the response it must match the number of features. |  |  |
+| Req. 30B | The numberMatched may be omitted if difficult or unknown |  |  |
+| Req. 31A | If property numberReturned in the response value must match number of features returned. |  |  |
+| Req. 31B | The numberReturned may be omitted if difficult or unknown |  |  |
 
 ## Feature (7.16)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 32A |  |  |  |
-| Req. 32B |  |  |  |
-| Perm. 8A |  |  |  |
-| Req. 33A |  |  |  |
-| Req. 34A |  |  |  |
-| Req. 34B |  |  |  |
+| Req. 32A | Every item in a feature collection must be available from /collections/{collectionId}/items/{featureId} | :ballot_box_with_check: |  |
+| Req. 32B | collectionid is the collection, feature id is the local identifier. | :ballot_box_with_check: |  |
+| Perm. 8A | As a minimum the feature id must be unique.  Stricter rules can apply. |  |  |
+| Req. 33A | A successful request for a feature id shall have response code 200 | :ballot_box_with_check:  |  |
+| Req. 34A | The 200 response shall contain links to itself, other media type representations and the parent collection. |  |  |
+| Req. 34B | All links shall have the rel and type link parameters |  |  |
 
 # Encodings
 ## HTML (8.2)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 35A |  |  |  |
-| Req. 36A |  |  |  |
-| Rec. 16A |  |  |  |
+| Req. 35A | Every request supports html | :ballot_box_with_check:  |  |
+| Req. 36A | Every 200 response shall be in html-5.  The body must include the schema info and links in <a> elements |  |  |
+| Rec. 16A | The html should be tagged with Schema.org annotations. | :question: | Some RDFa tags included, needs work |
 
 ## GeoJSON (8.3)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 37A |  |  |  |
-| Req. 38A |  |  |  |
-| Req. 38B |  |  |  |
-| Req. 38C |  |  |  |
+| Req. 37A | 200 responses from the server shall support geo+json and json |  |  |
+| Req. 38A | geo+json responses shall be valid FeatureCollections or Features | :ballot_box_with_check: |  |
+| Req. 38B | Links specified in earlier section shall be added in an extension propert with name links |  |  |
+| Req. 38C | All json responses conform with Core schema requirements |  |  |
 
 ## GML Level 0 (8.4)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 39A |  |  |  |
-| Req. 40A |  |  |  |
-| Req. 40B |  |  |  |
-| Req. 40C |  |  |  |
-| Req. 41A |  |  |  |
-| Req. 41B |  |  |  |
-| Req. 41C |  |  |  |
-| Req. 41D |  |  |  |
+| Req. 39A | 200 responses  from the server shall support gml+xml and xml |  |  |
+| Req. 40A | The root xml shall conform with the specification |  |  |
+| Req. 40B | Feature representations shall conform to GML simple features profile level 0 |  |  |
+| Req. 40C | Schema shall validate against OGC features core schema |  |  |
+| Req. 41A | If a property timeSTamp included it shall be in the header as Date |  |  |
+| Req. 41B | If property numberMatched in response it shall be in the header as OGC-NumberMatched |  |  |
+| Req. 41C | If property numberReturned in response it shall be in the header as OGC-NumberReturned |  |  |
+| Req. 41D | If links included each link shall be in the header as Link |  |  |
 
 ## GML Level 2 (8.5)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 42A |  |  |  |
-| Req. 43A |  |  |  |
-| Req. 44A |  |  |  |
+| Req. 42A | 200 responses  from the server shall support gml+xml and xml |  |  |
+| Req. 43A | Content meets requirements |  |  |
+| Req. 44A | Header content meets requirements |  |  |
 
 # OpenAPI 3.0
 ## Basic (9.1)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 45A |  |  |  |
-| Req. 46A |  |  |  |
-| Req. 47A |  |  |  |
+| Req. 45A | OpenAPI definition in json and html available. |  |  |
+| Req. 46A | Json representation conforms with OpenAPI Spec 3.0 |  |  |
+| Req. 47A | All capabilities specified in the OpenAPI definition implemented |  |  |
 
 ## Complete Definition (9.2)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 48A |  |  |  |
-| Req. 48B |  |  |  |
+| Req. 48A | OpenAPI definition specifies all status codes and response objects used |  |  |
+| Req. 48B | This includes success and errors |  |  |
 
 ## Exceptions (9.3)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 49A |  |  |  |
+| Req. 49A | For errors originating from the server the API definition must include all applicable http status codes |  |  |
 
 ## Security (9.4)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 50A |  |  |  |
+| Req. 50A | Where operations are access controlled the security scheme must be documented in the the OpenAPI definition |  |  |
 
 ## Features (9.5)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Rec. 17A |  |  |  |
+| Rec. 17A | Get operation for features should include key feature properties of the features in the collection |  |  |
 
