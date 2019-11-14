@@ -5,7 +5,7 @@ Retrieve information as JSON or GEOJSON
 Using the [httr](https://cran.r-project.org/web/packages/httr/vignettes/quickstart.html) package you just need to provide the url to the service and retrieve the response.
 ```
 library(httr)
-url <- "http://localhost:8000/nzemn/collections/sites/"
+url <- "http://localhost:8000/nzemn/collections/sites/items/"
 response <- GET(url)
 output <- content(response)
 view(output)
@@ -27,7 +27,7 @@ The [httr](https://cran.r-project.org/web/packages/httr/vignettes/quickstart.htm
 Using basic authorisation.
 ```
 library(httr)
-url <- "http://localhost:8000/nzemn/collections/sites/"
+url <- "http://localhost:8000/nzemn/collections/sites/items/"
 user <- username
 password <- password
 json <-'{
@@ -60,7 +60,7 @@ Put is used to provide an updated record, all fields must have an entry (lists, 
 #### R
 ```
 library(httr)
-url <- "http://localhost:8000/nzemn/collections/sites/1/"
+url <- "http://localhost:8000/nzemn/collections/sites/items/1/"
 user <- username
 password <- password
 json <-'{
@@ -88,7 +88,7 @@ response <- PUT(url=url, authenticate(user, password), body=json, content_type_j
 #### R
 ```
 library(httr)
-url <- "http://localhost:8000/nzemn/collections/sites/1/"
+url <- "http://localhost:8000/nzemn/collections/sites/items/1/"
 user <- username
 password <- password
 # Just update the site name.
