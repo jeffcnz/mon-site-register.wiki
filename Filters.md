@@ -46,3 +46,11 @@ The filter string consists of name= and then a string to be contained in the sit
 # Sites with River in the site name.
 .../nzemn/collections/sites/items?name=River
 ```
+
+## Agencies
+The filter string consists of agency= and then the name of the agency to search for.  This is an exact match and case sensitive.
+
+```
+# Sites with and agency of NIWA.
+.../nzemn/collections/sites/items?agency=NIWA
+```
