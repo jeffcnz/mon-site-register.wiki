@@ -1,6 +1,6 @@
 
 ## Key
-:x: Not Implemented  
+:x: Not Implemented or doesn't meet the standard 
 :question: Partial Implementation  
 :ballot_box_with_check:  Implemented, but no test script  
 :heavy_check_mark:  Implemented and test script passes  
@@ -44,8 +44,8 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 8A | 400 response if invalid query parameter |  |  |
-| Req. 9A | 400 response if invalid query parameter value |  |  |
+| Req. 8A | 400 response if invalid query parameter | :x: | Currently if a non-specified parameter is asked for the parameter is ignored. |
+| Req. 9A | 400 response if invalid query parameter value | :x: | Bounding box currently doesn't check validity of the values. |
 
 ## Web caching (7.7)
 
@@ -71,7 +71,7 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Rec. 7A | The server should include information about the language of each string value |  |  |
+| Rec. 7A | The server should include information about the language of each string value | :question: | The language of the page is specified.  Translation is not enabled. |
 
 ## Coordinate Reference Systems (7.11)
 
@@ -105,7 +105,7 @@
 | Perm. 3A | Servers may limit the number of items in collections |  |  |
 | Req. 15A | Each feature collection must include an item for each supported encoding with a link to the resource. |  |  |
 | Req. 15B | All links must have rel and type properties |  |  |
-| Req. 16A | Each collection shall provide the extentas a BBox |  |  |
+| Req. 16A | Each collection shall provide the extent as a BBox |  |  |
 | Req. 16B | If a feature has multiple properties with spatial or temporal information the server can decide what property to use to determine the extent. |  |  |
 | Rec. 11A | Only a single BBox and time interval should be provided unless it is important |  |  |
 | Perm. 4A | Only spatial and temporal extents required, but other extents may be added |  |  |
@@ -134,21 +134,21 @@
 | Perm. 6A | Less features may be returned. |  |  |
 | Req. 22A | Bounding box queries are supported | :ballot_box_with_check: | Out of the box django rest GIS (modified name)  |
 | Req. 23A | Only results intersecting the bbox shall be returned | :ballot_box_with_check: | Out of the box django rest GIS (modified name) |
-| Req. 23B | If features have multiple spatial geometries the server decides which to use |  | Single geometry |
+| Req. 23B | If features have multiple spatial geometries the server decides which to use | :ballot_box_with_check: | Single geometry |
 | Req. 23C | Features with no geometry shall be returned from a bounding box query |  |  |
 | Req. 23D | The bbox is provided in 4 or 6 numbers | :ballot_box_with_check:  | 4 numbers |
 | Req. 23E | The bbox shall use WGS84 | :ballot_box_with_check:  |  |
-| Req. 23F | The coordinate values shall be in the extent of the CRS |  |  |
-| Req. 24A | Datetime  queries are supported | :x: |  |
-| Req. 25A | Only features having a temporal geometry intersecting the datetime query shall be returned |  |  |
-| Req. 25B | The server decides which temporal property is relevant |  |  |
-| Req. 25C | The datetime filter must return all features with no temporal geometry |  |  |
-| Req. 25D | Temporal geometries are either values or intervals |  |  |
-| Req. 25E | date-time syntax specification is met |  |  |
-| Req. 25F | Open time ranges are denoted by either space or .. |  |  |
-| Rec. 12A | Filters on simple parameters should be provided | :x: |  |
-| Req. 26A | Combinations of filters shall provide a valid (200) response |  |  |
-| Req. 26B | Only selected features shall be returned |  |  |
+| Req. 23F | The coordinate values shall be in the extent of the CRS | :x: | No checks on the bounding box inputs |
+| Req. 24A | Datetime  queries are supported | :ballot_box_with_check: |  |
+| Req. 25A | Only features having a temporal geometry intersecting the datetime query shall be returned | :ballot_box_with_check: |  |
+| Req. 25B | The server decides which temporal property is relevant | :ballot_box_with_check: | Agency from and to dates are currently used. |
+| Req. 25C | The datetime filter must return all features with no temporal geometry | :ballot_box_with_check: |  |
+| Req. 25D | Temporal geometries are either values or intervals | :ballot_box_with_check: |  |
+| Req. 25E | date-time syntax specification is met | :ballot_box_with_check: | Format is not rigorously enforced, ISO format is accepted, but not necessarily required. |
+| Req. 25F | Open time ranges are denoted by either space or .. | :ballot_box_with_check: |  |
+| Rec. 12A | Filters on simple parameters should be provided | :ballot_box_with_check: | Filter on site name contains is provided. Filter on agency is also provided.|
+| Req. 26A | Combinations of filters shall provide a valid (200) response | :ballot_box_with_check: |  |
+| Req. 26B | Only selected features shall be returned | :ballot_box_with_check: |  |
 | Req. 27A | Response documents shall have links to themselves and all different media versions. |  |  |
 | Rec. 13A | Response should link to next page if more features available. |  |  |
 | Rec. 14A  | Following the link gives more features. |  |  |
@@ -167,7 +167,7 @@
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 32A | Every item in a feature collection must be available from /collections/{collectionId}/items/{featureId} | :ballot_box_with_check: |  |
 | Req. 32B | collectionid is the collection, feature id is the local identifier. | :ballot_box_with_check: |  |
-| Perm. 8A | As a minimum the feature id must be unique.  Stricter rules can apply. |  |  |
+| Perm. 8A | As a minimum the feature id must be unique.  Stricter rules can apply. | :ballot_box_with_check:  | Feature ID is the primary key |
 | Req. 33A | A successful request for a feature id shall have response code 200 | :ballot_box_with_check:  |  |
 | Req. 34A | The 200 response shall contain links to itself, other media type representations and the parent collection. |  |  |
 | Req. 34B | All links shall have the rel and type link parameters |  |  |
@@ -185,7 +185,7 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 37A | 200 responses from the server shall support geo+json and json |  |  |
+| Req. 37A | 200 responses from the server shall support geo+json and json | |  |
 | Req. 38A | geo+json responses shall be valid FeatureCollections or Features | :ballot_box_with_check: |  |
 | Req. 38B | Links specified in earlier section shall be added in an extension propert with name links |  |  |
 | Req. 38C | All json responses conform with Core schema requirements |  |  |
@@ -194,22 +194,22 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 39A | 200 responses  from the server shall support gml+xml and xml |  |  |
-| Req. 40A | The root xml shall conform with the specification |  |  |
-| Req. 40B | Feature representations shall conform to GML simple features profile level 0 |  |  |
-| Req. 40C | Schema shall validate against OGC features core schema |  |  |
-| Req. 41A | If a property timeSTamp included it shall be in the header as Date |  |  |
-| Req. 41B | If property numberMatched in response it shall be in the header as OGC-NumberMatched |  |  |
-| Req. 41C | If property numberReturned in response it shall be in the header as OGC-NumberReturned |  |  |
-| Req. 41D | If links included each link shall be in the header as Link |  |  |
+| Req. 39A | 200 responses  from the server shall support gml+xml and xml | :x: |  |
+| Req. 40A | The root xml shall conform with the specification | :x: |  |
+| Req. 40B | Feature representations shall conform to GML simple features profile level 0 | :x: |  |
+| Req. 40C | Schema shall validate against OGC features core schema | :x: |  |
+| Req. 41A | If a property timeSTamp included it shall be in the header as Date | :x: |  |
+| Req. 41B | If property numberMatched in response it shall be in the header as OGC-NumberMatched | :x: |  |
+| Req. 41C | If property numberReturned in response it shall be in the header as OGC-NumberReturned | :x: |  |
+| Req. 41D | If links included each link shall be in the header as Link | :x: |  |
 
 ## GML Level 2 (8.5)
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 42A | 200 responses  from the server shall support gml+xml and xml |  |  |
-| Req. 43A | Content meets requirements |  |  |
-| Req. 44A | Header content meets requirements |  |  |
+| Req. 42A | 200 responses  from the server shall support gml+xml and xml | :x: |  |
+| Req. 43A | Content meets requirements | :x: |  |
+| Req. 44A | Header content meets requirements | :x: |  |
 
 # OpenAPI 3.0
 ## Basic (9.1)
@@ -243,5 +243,5 @@
 
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Rec. 17A | Get operation for features should include key feature properties of the features in the collection |  |  |
+| Rec. 17A | Get operation for features should include key feature properties of the features in the collection | :question: | Some parameters are defined, but not bbox and datetime |
 
