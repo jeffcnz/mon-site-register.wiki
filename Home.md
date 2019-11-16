@@ -1,3 +1,5 @@
+# Sites Register Project Wiki
+
 This Wiki provides more detail regarding the Sites Register Project and it's potential use.
 
 - [API reference](https://github.com/jeffcnz/mon-site-register/wiki/API-Requests) - details of operations available for retrieving and adding information via the API.
