@@ -40,7 +40,7 @@
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 5A | GET operation on /conformance supported | :ballot_box_with_check: |  |
 | Req. 6A | Successful operation gives a response code 200 | :ballot_box_with_check: |  |
-| Req. 6B | Content conforms to schema | :x: |  |
+| Req. 6B | Content conforms to schema | :ballot_box_with_check: | Additional list included to help html rendering |
 
 ## HTTP 1.1 (7.5)
 ### Requirements
