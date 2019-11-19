@@ -12,7 +12,7 @@
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 1A | GET operation on path / | :ballot_box_with_check: | Json and html response. |
 | Req. 2A | Success gives status code 200| :ballot_box_with_check: |  |
-| Req. 2B | Content has links to API definition, conformance and collections | :question: | Type and description fields are available, but links not yet implemented |
+| Req. 2B | Content has links to API definition, conformance and collections | :ballot_box_with_check: |  |
 
 ## API Definition (7.3)
 
