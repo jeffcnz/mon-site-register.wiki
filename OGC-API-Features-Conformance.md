@@ -21,7 +21,7 @@
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 3A | All URI's support GET method | :ballot_box_with_check: |  |
-| Req. 4A | A GET request for an API document provides a document. | :question:  | Link from landing page not initiated and conformance not tested, but document available at least in html. |
+| Req. 4A | A GET request for an API document provides a document. | :ballot_box_with_check:  |  |
 
 
 ### Recommendations
