@@ -8,7 +8,7 @@ To implement any of the filters on the register add a ? and the filter string.  
 ```
 
 ## Bounding Box
-The filter string consists of bbox= and then 4 comma seperated values which are, in order, minimum longitude, minimum latitude, maximum longitude, maximum latitude.
+The filter string consists of bbox= and then 4 comma seperated values which are, in order, minimum longitude, minimum latitude, maximum longitude, maximum latitude.  If invalid parameters are provided to the bounding box then it will return a 400 Bad Request error.
 
 ```
 .../nzemn/collections/sites/items?bbox=175,-40,179,-39
