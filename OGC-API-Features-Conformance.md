@@ -63,8 +63,8 @@
 ### Requirements
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 8A | 400 response if invalid query parameter | :x: | Currently if a non-specified parameter is asked for the parameter is ignored. |
-| Req. 9A | 400 response if invalid query parameter value | :x: | Bounding box currently doesn't check validity of the values. |
+| Req. 8A | 400 response if invalid query parameter | :ballot_box_with_check: |  |
+| Req. 9A | 400 response if invalid query parameter value | :ballot_box_with_check: |  |
 
 ## Web caching (7.7)
 ### Recommendations
@@ -114,7 +114,6 @@
 | Req. 13A | The response shall have links to the document and the response in every other media type supported by the server. |  |  |
 | Req. 13B | All links must have the rel and type link parameters |  |  |
 | Req. 14A | Available feature collections must be provided in the property collections |  |  |
-
 | Req. 15A | Each feature collection must include an item for each supported encoding with a link to the resource. |  |  |
 | Req. 15B | All links must have rel and type properties |  |  |
 | Req. 16A | Each collection shall provide the extent as a BBox |  |  |
@@ -166,7 +165,7 @@
 | Req. 23C | Features with no geometry shall be returned from a bounding box query |  |  |
 | Req. 23D | The bbox is provided in 4 or 6 numbers | :ballot_box_with_check:  | 4 numbers |
 | Req. 23E | The bbox shall use WGS84 | :ballot_box_with_check:  |  |
-| Req. 23F | The coordinate values shall be in the extent of the CRS | :x: | No checks on the bounding box inputs |
+| Req. 23F | The coordinate values shall be in the extent of the CRS | :ballot_box_with_check: | Bounding box inputs validated |
 | Req. 24A | Datetime  queries are supported | :ballot_box_with_check: |  |
 | Req. 25A | Only features having a temporal geometry intersecting the datetime query shall be returned | :ballot_box_with_check: |  |
 | Req. 25B | The server decides which temporal property is relevant | :ballot_box_with_check: | Agency from and to dates are currently used. |
