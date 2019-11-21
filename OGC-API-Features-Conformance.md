@@ -110,14 +110,14 @@
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 11A | Get operation on  /collections supported | :ballot_box_with_check: |  |
 | Req. 12A | Success of the get operation shall give a 200 status code | :ballot_box_with_check:  |  |
-| Req. 12B | The response content shall conform with the schema | :x: |  |
-| Req. 13A | The response shall have links to the document and the response in every other media type supported by the server. |  |  |
-| Req. 13B | All links must have the rel and type link parameters |  |  |
-| Req. 14A | Available feature collections must be provided in the property collections |  |  |
-| Req. 15A | Each feature collection must include an item for each supported encoding with a link to the resource. |  |  |
-| Req. 15B | All links must have rel and type properties |  |  |
-| Req. 16A | Each collection shall provide the extent as a BBox |  |  |
-| Req. 16B | If a feature has multiple properties with spatial or temporal information the server can decide what property to use to determine the extent. |  |  |
+| Req. 12B | The response content shall conform with the schema | :ballot_box_with_check: |  |
+| Req. 13A | The response shall have links to the document and the response in every other media type supported by the server. | :ballot_box_with_check: |  |
+| Req. 13B | All links must have the rel and type link parameters | :ballot_box_with_check: |  |
+| Req. 14A | Available feature collections must be provided in the property collections | :ballot_box_with_check: |  |
+| Req. 15A | Each feature collection must include an item for each supported encoding with a link to the resource. | :ballot_box_with_check: |  |
+| Req. 15B | All links must have rel and type properties | :ballot_box_with_check: |  |
+| Req. 16A | Each collection shall provide the extent as a BBox and a temporal extent | :ballot_box_with_check: |  |
+| Req. 16B | If a feature has multiple properties with spatial or temporal information the server can decide what property to use to determine the extent. | :ballot_box_with_check: | Only single spatial and temporal extents |
 
 ### Recommendations
 | Reference | Summary | Status | Description |
@@ -126,17 +126,17 @@
 | Rec. 9B | The link type parameter should be provided for each link. |  |  |
 | Rec. 9C | For resources describing a feature collection the links should be set in the links property of the object. |  |  |
 | Rec. 9D | Description types. |  |  |
-| Rec. 10A | The licence should be linked from each feature collection. |  |  |
-| Rec. 10B | The licence may be in the top level links property of the response. |  |  |
-| Rec. 10C | Links to different content types of the licence can be provided, html and text links should be provided. |  |  |
-| Rec. 11A | Only a single BBox and time interval should be provided unless it is important |  |  |
+| Rec. 10A | The licence should be linked from each feature collection. | :ballot_box_with_check: |  |
+| Rec. 10B | The licence may be in the top level links property of the response. | :ballot_box_with_check: |  |
+| Rec. 10C | Links to different content types of the licence can be provided, html and text links should be provided. | :ballot_box_with_check: |  |
+| Rec. 11A | Only a single BBox and time interval should be provided unless it is important | :ballot_box_with_check: |  |
 
 ### Permissions
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
 | Perm. 3A | Servers may limit the number of items in collections |  |  |
 | Perm. 4A | Only spatial and temporal extents required, but other extents may be added |  |  |
-| Perm. 4B | Spatial extents are in WGS84 and temporal in Gregorian Calendar. |  |  |
+| Perm. 4B | Spatial extents are in WGS84 and temporal in Gregorian Calendar. | :ballot_box_with_check: |  |
 | Perm. 4C | Extensions may add reference systems to the extent. |  |  |
 
 ## Feature Collection (7.14)
