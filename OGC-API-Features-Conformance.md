@@ -147,7 +147,7 @@
 | Req. 17A | Get operations shall be supported at the path /collections/{collectionid} | :ballot_box_with_check: | /collections/sites |
 | Req. 17B | The parameter collections id is each feature in the collections response path | :ballot_box_with_check: |  |
 | Req. 18A | A successful operation shall give a 200 code | :ballot_box_with_check: |  |
-| Req. 18B | The content of the response shall be consistent with the response from the /collections response | :x: |  |
+| Req. 18B | The content of the response shall be consistent with the response from the /collections response | :ballot_box_with_check: |  |
 
 ## Features (7.15)
 ### Requirements
