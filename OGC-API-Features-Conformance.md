@@ -162,7 +162,7 @@
 | Req. 22A | Bounding box queries are supported | :ballot_box_with_check: | Out of the box django rest GIS (modified name)  |
 | Req. 23A | Only results intersecting the bbox shall be returned | :ballot_box_with_check: | Out of the box django rest GIS (modified name) |
 | Req. 23B | If features have multiple spatial geometries the server decides which to use | :ballot_box_with_check: | Single geometry |
-| Req. 23C | Features with no geometry shall be returned from a bounding box query | :x: |  |
+| Req. 23C | Features with no geometry shall be returned from a bounding box query | :ballot_box_with_check: | Locations are required fields, but the bbox query has been modified to return sites with no location. |
 | Req. 23D | The bbox is provided in 4 or 6 numbers | :ballot_box_with_check:  | 4 numbers |
 | Req. 23E | The bbox shall use WGS84 | :ballot_box_with_check:  |  |
 | Req. 23F | The coordinate values shall be in the extent of the CRS | :ballot_box_with_check: | Bounding box inputs validated |
