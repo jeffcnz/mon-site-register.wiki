@@ -156,13 +156,13 @@
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 19A | Get operation on the path /collections/{collectionid}/items is supported | :ballot_box_with_check: |  |
 | Req. 19B | The parameter collections id is each feature in the collections response path | :ballot_box_with_check: |  |
-| Req. 20A | Result limit query is supported | :x: |  |
-| Req. 21A | The response shall not contain more features that the limit requested |  |  |
-| Req. 21B | Only first level items are counted in the limit, not nested info. |  |  |
+| Req. 20A | Result limit query is supported | :ballot_box_with_check:  |  |
+| Req. 21A | The response shall not contain more features that the limit requested | :ballot_box_with_check:  |  |
+| Req. 21B | Only first level items are counted in the limit, not nested info. | :ballot_box_with_check:  |  |
 | Req. 22A | Bounding box queries are supported | :ballot_box_with_check: | Out of the box django rest GIS (modified name)  |
 | Req. 23A | Only results intersecting the bbox shall be returned | :ballot_box_with_check: | Out of the box django rest GIS (modified name) |
 | Req. 23B | If features have multiple spatial geometries the server decides which to use | :ballot_box_with_check: | Single geometry |
-| Req. 23C | Features with no geometry shall be returned from a bounding box query |  |  |
+| Req. 23C | Features with no geometry shall be returned from a bounding box query | :x: |  |
 | Req. 23D | The bbox is provided in 4 or 6 numbers | :ballot_box_with_check:  | 4 numbers |
 | Req. 23E | The bbox shall use WGS84 | :ballot_box_with_check:  |  |
 | Req. 23F | The coordinate values shall be in the extent of the CRS | :ballot_box_with_check: | Bounding box inputs validated |
@@ -175,28 +175,28 @@
 | Req. 25F | Open time ranges are denoted by either space or .. | :ballot_box_with_check: |  |
 | Req. 26A | Combinations of filters shall provide a valid (200) response | :ballot_box_with_check: |  |
 | Req. 26B | Only selected features shall be returned | :ballot_box_with_check: |  |
-| Req. 27A | Response documents shall have links to themselves and all different media versions. |  |  |
-| Req. 28A | All links shall have rel and type keywords |  |  |
+| Req. 27A | Response documents shall have links to themselves and all different media versions. | :ballot_box_with_check: |  |
+| Req. 28A | All links shall have rel and type keywords | :ballot_box_with_check: |  |
 | Req. 29A | If a timeStamp included it must be the timestamp of the response. |  |  |
-| Req. 30A | If property numberMatched is in the response it must match the number of features. |  |  |
-| Req. 30B | The numberMatched may be omitted if difficult or unknown |  |  |
-| Req. 31A | If property numberReturned in the response value must match number of features returned. |  |  |
-| Req. 31B | The numberReturned may be omitted if difficult or unknown |  |  |
+| Req. 30A | If property numberMatched is in the response it must match the number of features. | :ballot_box_with_check: |  |
+| Req. 30B | The numberMatched may be omitted if difficult or unknown | N/A | numberMatched is provided |
+| Req. 31A | If property numberReturned in the response value must match number of features returned. | :ballot_box_with_check: |  |
+| Req. 31B | The numberReturned may be omitted if difficult or unknown | N/A | numberReturned is provided. |
 
 ### Recommendations
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
 | Rec. 12A | Filters on simple parameters should be provided | :ballot_box_with_check: | Filter on site name contains is provided. Filter on agency is also provided.|
-| Rec. 13A | Response should link to next page if more features available. |  |  |
-| Rec. 14A  | Following the link gives more features. |  |  |
-| Rec. 15A  | The number of features on each page should be consistent |  |  |
+| Rec. 13A | Response should link to next page if more features available. | :ballot_box_with_check: |  |
+| Rec. 14A  | Following the link gives more features. | :ballot_box_with_check: |  |
+| Rec. 15A  | The number of features on each page should be consistent | :ballot_box_with_check: |  |
 
 ### Permissions
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Perm. 5A | The default limit values may be changed |  |  |
-| Perm. 6A | Less features may be returned. |  |  |
-| Perm. 7A | A previous page link can be provided |  |  |
+| Perm. 5A | The default limit values may be changed |  | Default limit values can be set in the settings file. |
+| Perm. 6A | Less features may be returned. | :ballot_box_with_check: |  |
+| Perm. 7A | A previous page link can be provided | :ballot_box_with_check: |  |
 
 ## Feature (7.16)
 ### Requirements
@@ -205,8 +205,8 @@
 | Req. 32A | Every item in a feature collection must be available from /collections/{collectionId}/items/{featureId} | :ballot_box_with_check: |  |
 | Req. 32B | collectionid is the collection, feature id is the local identifier. | :ballot_box_with_check: |  |
 | Req. 33A | A successful request for a feature id shall have response code 200 | :ballot_box_with_check:  |  |
-| Req. 34A | The 200 response shall contain links to itself, other media type representations and the parent collection. |  |  |
-| Req. 34B | All links shall have the rel and type link parameters |  |  |
+| Req. 34A | The 200 response shall contain links to itself, other media type representations and the parent collection. | :ballot_box_with_check:  |  |
+| Req. 34B | All links shall have the rel and type link parameters | :ballot_box_with_check:  |  |
 
 ### Permissions
 | Reference | Summary | Status | Description |
@@ -219,21 +219,21 @@
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
 | Req. 35A | Every request supports html | :ballot_box_with_check:  |  |
-| Req. 36A | Every 200 response shall be in html-5.  The body must include the schema info and links in <a> elements |  |  |
+| Req. 36A | Every 200 response shall be in html-5.  The body must include the schema info and links in <a> elements | :ballot_box_with_check: |  |
 
 ### Recommendations
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Rec. 16A | The html should be tagged with Schema.org annotations. | :question: | Some RDFa tags included, needs work |
+| Rec. 16A | The html should be tagged with Schema.org annotations. | :ballot_box_with_check: | RDFa tags for Schema.org are included, can be improved. |
 
 ## GeoJSON (8.3)
 ### Requirements
 | Reference | Summary | Status | Description |
 |------------|-----------------|--------|---------------------------------------------------------|
-| Req. 37A | 200 responses from the server shall support geo+json and json | |  |
+| Req. 37A | 200 responses from the server shall support geo+json and json | :ballot_box_with_check: |  |
 | Req. 38A | geo+json responses shall be valid FeatureCollections or Features | :ballot_box_with_check: |  |
-| Req. 38B | Links specified in earlier section shall be added in an extension property with name links |  |  |
-| Req. 38C | All json responses conform with Core schema requirements |  |  |
+| Req. 38B | Links specified in earlier section shall be added in an extension property with name links | :ballot_box_with_check: |  |
+| Req. 38C | All json responses conform with Core schema requirements | :ballot_box_with_check: |  |
 
 ## GML Level 0 (8.4)
 ### Requirements
