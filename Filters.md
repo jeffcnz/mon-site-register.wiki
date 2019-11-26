@@ -54,3 +54,23 @@ The filter string consists of agency= and then the name of the agency to search 
 # Sites with and agency of NIWA.
 .../nzemn/collections/sites/items?agency=NIWA
 ```
+
+## Pagination
+The number of results returned can be limited using a limit keyword, if more results are available additional sets of results can be accessed using an offset.  Where available links to the next and previous sets of results are returned with the data.
+```
+# The first 10 results
+.../nzemn/collections/sites/items?limit=10
+
+# If there were more than 10 available then the next 10 would be given using
+.../nzemn/collections/sites/items?limit=10&offset=10
+```
+
+## Format
+While not strictly a filter the format of the response can be changed by using the format= keyword.  Currently only json and html are valid formats.
+```
+# The results in html format
+.../nzemn/collections/sites/items?format=html
+
+# The results in json format
+.../nzemn/collections/sites/items?format=json
+```
